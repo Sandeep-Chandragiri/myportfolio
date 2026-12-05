@@ -34,3 +34,21 @@ export function LinkedInIcon(props: SVGProps<SVGSVGElement>) {
     </svg>
   );
 }
+
+export function CodeChefIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.8}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      {...props}
+    >
+      <path d="M8 9l-4 3 4 3" />
+      <path d="M16 9l4 3-4 3" />
+      <path d="M13.5 7l-3 10" />
+    </svg>
+  );
+}

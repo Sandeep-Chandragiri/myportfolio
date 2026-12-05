@@ -2,7 +2,11 @@
 
 import { ArrowUp } from "lucide-react";
 import { useSyncExternalStore } from "react";
-import { GitHubIcon, LinkedInIcon } from "@/components/SocialIcons";
+import {
+  CodeChefIcon,
+  GitHubIcon,
+  LinkedInIcon,
+} from "@/components/SocialIcons";
 import { portfolioData } from "@/data/portfolio";
 
 const emptySubscribe = () => () => {};
@@ -47,6 +51,16 @@ export function Footer() {
             className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-surface text-muted transition-colors hover:border-accent/40 hover:text-accent"
           >
             <GitHubIcon className="h-4 w-4" aria-hidden="true" />
+          </a>
+
+          <a
+            href={profile.codechefUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="CodeChef profile (opens in a new tab)"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-surface text-muted transition-colors hover:border-accent/40 hover:text-accent"
+          >
+            <CodeChefIcon className="h-4 w-4" aria-hidden="true" />
           </a>
 
           <a

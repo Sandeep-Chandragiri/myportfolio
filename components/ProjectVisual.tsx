@@ -285,7 +285,7 @@ function VisualArtwork({ type }: { type: ProjectVisualType }) {
         </svg>
       );
 
-    case "campus-nav":
+    case "docgenius":
       return (
         <svg
           viewBox="0 0 400 200"
@@ -294,71 +294,81 @@ function VisualArtwork({ type }: { type: ProjectVisualType }) {
           aria-hidden="true"
         >
           <rect width="400" height="200" fill="#0B0D13" />
-          {/* Campus block outlines */}
+          {/* PDF document card */}
           <rect
-            x="48"
-            y="32"
-            width="86"
-            height="46"
-            rx="6"
-            fill="#141824"
-            stroke="rgba(255,255,255,0.1)"
-          />
-          <rect
-            x="166"
-            y="26"
-            width="76"
-            height="42"
-            rx="6"
-            fill="#141824"
-            stroke="rgba(255,255,255,0.1)"
-          />
-          <rect
-            x="270"
+            x="36"
             y="42"
-            width="82"
-            height="54"
-            rx="6"
+            width="86"
+            height="116"
+            rx="8"
             fill="#141824"
-            stroke="rgba(255,255,255,0.1)"
-          />
-          <rect
-            x="76"
-            y="118"
-            width="92"
-            height="50"
-            rx="6"
-            fill="#141824"
-            stroke="rgba(255,255,255,0.1)"
-          />
-          <rect
-            x="232"
-            y="124"
-            width="104"
-            height="44"
-            rx="6"
-            fill="#141824"
-            stroke="rgba(255,255,255,0.1)"
-          />
-          {/* Secondary graph edges */}
-          <path
-            d="M91 78 V118 M204 68 V100 H284 V124"
             stroke="rgba(255,255,255,0.14)"
-            strokeWidth="1.2"
           />
-          {/* Highlighted shortest route */}
+          <rect x="50" y="60" width="42" height="6" rx="3" fill="#BEF264" fillOpacity="0.8" />
+          <rect x="50" y="76" width="58" height="4" rx="2" fill="rgba(245,243,238,0.45)" />
+          <rect x="50" y="86" width="52" height="4" rx="2" fill="rgba(161,166,179,0.3)" />
+          <rect x="50" y="102" width="58" height="18" rx="4" fill="rgba(190,242,100,0.12)" stroke="rgba(190,242,100,0.45)" />
+          <rect x="50" y="130" width="46" height="4" rx="2" fill="rgba(161,166,179,0.28)" />
+
+          {/* Vector embedding connectors */}
           <path
-            d="M91 142 H198 V98 H311 V68"
-            stroke="#BEF264"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeDasharray="6 5"
+            d="M122 100 H164 M122 78 C142 78, 144 100, 164 100 M122 122 C142 122, 144 100, 164 100"
+            stroke="rgba(190,242,100,0.45)"
+            strokeWidth="1.4"
           />
-          {/* Waypoint pins */}
-          <circle cx="91" cy="142" r="5" fill="#BEF264" />
-          <circle cx="198" cy="98" r="4" fill="#0B0D13" stroke="#BEF264" strokeWidth="2" />
-          <circle cx="311" cy="68" r="7" fill="rgba(190,242,100,0.22)" stroke="#BEF264" strokeWidth="2" />
+
+          {/* FAISS Vector Store node */}
+          <rect
+            x="164"
+            y="68"
+            width="82"
+            height="64"
+            rx="10"
+            fill="#171B27"
+            stroke="rgba(190,242,100,0.45)"
+          />
+          <text
+            x="205"
+            y="96"
+            textAnchor="middle"
+            fill="#BEF264"
+            fontSize="11"
+            fontFamily="monospace"
+            fontWeight="600"
+          >
+            FAISS
+          </text>
+          <text
+            x="205"
+            y="112"
+            textAnchor="middle"
+            fill="#A1A6B3"
+            fontSize="9"
+            fontFamily="monospace"
+          >
+            RAG Index
+          </text>
+
+          <path d="M246 100 H282" stroke="rgba(190,242,100,0.5)" strokeWidth="1.4" />
+
+          {/* Grounded answer card */}
+          <rect
+            x="282"
+            y="50"
+            width="84"
+            height="100"
+            rx="10"
+            fill="rgba(190,242,100,0.07)"
+            stroke="rgba(190,242,100,0.35)"
+          />
+          <circle cx="300" cy="70" r="6" fill="rgba(190,242,100,0.22)" stroke="#BEF264" strokeWidth="1.3" />
+          <rect x="312" y="67" width="38" height="5" rx="2.5" fill="#BEF264" fillOpacity="0.85" />
+          <rect x="294" y="88" width="58" height="4" rx="2" fill="rgba(245,243,238,0.5)" />
+          <rect x="294" y="98" width="50" height="4" rx="2" fill="rgba(245,243,238,0.35)" />
+          <rect x="294" y="114" width="46" height="16" rx="4" fill="#141824" stroke="rgba(255,255,255,0.12)" />
+          <text x="317" y="125" textAnchor="middle" fill="#A1A6B3" fontSize="8" fontFamily="monospace">
+            Q&amp;A · Quiz
+          </text>
         </svg>
       );
   }

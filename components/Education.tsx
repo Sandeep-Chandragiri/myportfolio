@@ -1,10 +1,10 @@
-import { BookOpenCheck, GraduationCap, Terminal } from "lucide-react";
+import { Award, BookOpenCheck, GraduationCap, Trophy } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeader } from "@/components/SectionHeader";
 import { portfolioData } from "@/data/portfolio";
 
 export function Education() {
-  const { education, activities } = portfolioData;
+  const { education, certifications, activities } = portfolioData;
 
   return (
     <section
@@ -17,8 +17,8 @@ export function Education() {
           <SectionHeader
             id="education-heading"
             eyebrow="Background"
-            title="Education & Learning"
-            description="Academic foundation in Artificial Intelligence & Data Science alongside collaborative coding and full-stack training."
+            title="Education, Certifications &amp; Achievements"
+            description="Academic foundation in Artificial Intelligence & Data Science alongside verified coursework certifications and hackathon experience."
           />
         </Reveal>
 
@@ -49,14 +49,10 @@ export function Education() {
                   {education.program}
                 </p>
 
-                <p className="mt-3 text-sm leading-relaxed text-muted">
-                  {education.note}
-                </p>
-
                 <dl className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div className="rounded-xl border border-white/8 bg-background/70 px-4 py-3">
                     <dt className="font-mono text-[11px] text-subtle uppercase">
-                      Expected Graduation
+                      Graduation
                     </dt>
                     <dd className="mt-1 font-display text-lg font-semibold text-foreground">
                       {education.expectedGraduation}
@@ -64,7 +60,7 @@ export function Education() {
                   </div>
                   <div className="rounded-xl border border-white/8 bg-background/70 px-4 py-3">
                     <dt className="font-mono text-[11px] text-subtle uppercase">
-                      CGPA
+                      {education.cgpaLabel}
                     </dt>
                     <dd className="mt-1 font-mono text-lg font-semibold text-accent">
                       {education.cgpa}
@@ -75,11 +71,11 @@ export function Education() {
             </div>
           </Reveal>
 
-          {/* Activities & Learning */}
+          {/* Achievements & Activities */}
           <Reveal className="lg:col-span-6" delay={0.1}>
             <div className="flex h-full flex-col justify-between gap-4">
               {activities.map((activity, idx) => {
-                const Icon = idx === 0 ? Terminal : BookOpenCheck;
+                const Icon = idx === 0 ? Trophy : BookOpenCheck;
                 return (
                   <article
                     key={activity.id}
@@ -111,6 +107,44 @@ export function Education() {
             </div>
           </Reveal>
         </div>
+
+        {/* Certifications */}
+        <Reveal delay={0.14}>
+          <div className="mt-8">
+            <h3 className="mb-4 font-mono text-xs font-medium tracking-widest text-accent uppercase">
+              Certifications
+            </h3>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              {certifications.map((cert) => (
+                <article
+                  key={cert.id}
+                  className="flex items-start justify-between gap-4 rounded-2xl border border-white/8 bg-surface p-5 transition-colors duration-200 hover:border-accent/30 sm:p-6"
+                >
+                  <div className="flex items-start gap-3.5">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-accent/25 bg-accent/10 text-accent">
+                      <Award className="h-4 w-4" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <h4 className="font-display text-base font-semibold text-foreground sm:text-lg">
+                        {cert.title}
+                      </h4>
+                      <p className="mt-1 text-sm text-muted">{cert.issuer}</p>
+                    </div>
+                  </div>
+
+                  <div className="shrink-0 text-right">
+                    <span className="inline-block rounded-md border border-accent/30 bg-accent/10 px-2.5 py-1 font-mono text-xs font-semibold text-accent">
+                      {cert.grade}
+                    </span>
+                    <p className="mt-1.5 font-mono text-xs text-subtle">
+                      {cert.date}
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

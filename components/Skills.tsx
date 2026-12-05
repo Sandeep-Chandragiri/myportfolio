@@ -2,9 +2,8 @@ import {
   Brain,
   Code2,
   Cpu,
-  Globe,
-  Palette,
-  ShieldCheck,
+  Database,
+  Server,
   Wrench,
 } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
@@ -13,11 +12,11 @@ import { portfolioData, type SkillGroup } from "@/data/portfolio";
 
 const iconMap: Record<SkillGroup["iconName"], typeof Code2> = {
   code: Code2,
-  globe: Globe,
   brain: Brain,
+  server: Server,
+  database: Database,
   cpu: Cpu,
   wrench: Wrench,
-  palette: Palette,
 };
 
 export function Skills() {
@@ -33,7 +32,7 @@ export function Skills() {
             id="skills-heading"
             eyebrow="Capabilities"
             title="Technical Skills"
-            description="Core languages, web engineering, AI/ML foundations, deep learning inference tools, and design disciplines I work with."
+            description="Languages, LLM/RAG workflows, Python and Java backend frameworks, relational and NoSQL databases, and inference tooling."
           />
         </Reveal>
 
@@ -67,35 +66,6 @@ export function Skills() {
             );
           })}
         </div>
-
-        <Reveal delay={0.18}>
-          <div className="mt-6 flex flex-col justify-between gap-5 rounded-2xl border border-accent/20 bg-surface p-6 sm:flex-row sm:items-center">
-            <div className="flex items-start gap-3.5">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-accent/25 bg-accent/10 text-accent">
-                <ShieldCheck className="h-5 w-5" aria-hidden="true" />
-              </div>
-              <div>
-                <h3 className="font-display text-base font-semibold text-foreground sm:text-lg">
-                  Quality Assurance &amp; Areas of Interest
-                </h3>
-                <p className="mt-1 text-sm text-muted">
-                  {portfolioData.profile.internshipFocus}
-                </p>
-              </div>
-            </div>
-
-            <ul className="flex flex-wrap gap-2 sm:justify-end">
-              {portfolioData.profile.areasOfInterest.map((area) => (
-                <li
-                  key={area}
-                  className="rounded-md border border-accent/25 bg-accent/8 px-3 py-1.5 font-mono text-xs font-medium text-accent"
-                >
-                  {area}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Reveal>
       </div>
     </section>
   );

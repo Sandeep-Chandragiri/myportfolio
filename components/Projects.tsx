@@ -12,9 +12,8 @@ type FilterValue = "all" | ProjectItem["filterGroup"];
 
 const FILTER_OPTIONS: { value: FilterValue; label: string }[] = [
   { value: "all", label: "All Projects" },
-  { value: "ai-ml", label: "AI & ML" },
-  { value: "web", label: "Web & Full-Stack" },
-  { value: "python", label: "Python" },
+  { value: "ai-ml", label: "AI, RAG & ML" },
+  { value: "web", label: "Full-Stack" },
 ];
 
 export function Projects() {
@@ -40,7 +39,7 @@ export function Projects() {
               id="projects-heading"
               eyebrow="Selected Work"
               title="Featured Projects"
-              description="Projects spanning computer vision inference, generative AI, full-stack web engineering, machine learning, and Python software development."
+              description="Projects spanning RAG & document intelligence, computer vision inference, full-stack vector search, and machine learning."
             />
           </Reveal>
 

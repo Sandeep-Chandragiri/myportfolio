@@ -35,18 +35,19 @@ const siteUrl =
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: `${portfolioData.profile.fullName} — Full-Stack, AI/ML & QA Portfolio`,
+  title: `${portfolioData.profile.fullName} — AI & Software Development Portfolio`,
   description:
-    "Portfolio of Chandragiri Sandeep — Computer Science student at KL University specializing in Artificial Intelligence & Data Science, full-stack web development, computer vision, generative AI, and software QA.",
+    "Portfolio of Chandragiri Sandeep — B.Tech AI & Data Science student at KL University building LLM/RAG workflows, semantic search, and Python/Java backend systems.",
   keywords: [
     "Chandragiri Sandeep",
-    "Full-Stack Developer",
-    "Software Developer",
-    "AI/ML",
-    "Computer Vision",
-    "Generative AI",
-    "Software QA",
-    "AI Evaluation",
+    "AI Software Development Intern",
+    "RAG",
+    "LangChain",
+    "FAISS",
+    "FastAPI",
+    "Spring Boot",
+    "DocGenius",
+    "VisionPort",
     "KL University",
     "Portfolio",
   ],

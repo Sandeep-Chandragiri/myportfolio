@@ -1,10 +1,14 @@
 "use client";
 
-import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Mail, Phone } from "lucide-react";
 import { useState } from "react";
 import { ResumeButton } from "@/components/ResumeButton";
 import { Reveal } from "@/components/Reveal";
-import { GitHubIcon, LinkedInIcon } from "@/components/SocialIcons";
+import {
+  CodeChefIcon,
+  GitHubIcon,
+  LinkedInIcon,
+} from "@/components/SocialIcons";
 import { portfolioData } from "@/data/portfolio";
 
 interface ContactProps {
@@ -164,6 +168,52 @@ export function Contact({ resumeAvailable }: ContactProps) {
                     aria-hidden="true"
                   />
                 </a>
+
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <a
+                    href={`tel:${profile.phone.replace(/\s+/g, "")}`}
+                    className="group flex items-center justify-between gap-3 rounded-xl border border-white/8 bg-background/80 p-4 transition-colors hover:border-accent/40"
+                  >
+                    <div className="flex min-w-0 items-center gap-3">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-surface text-accent">
+                        <Phone className="h-4 w-4" aria-hidden="true" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="font-mono text-[11px] text-subtle uppercase">
+                          Phone
+                        </p>
+                        <p className="truncate text-xs font-medium text-foreground group-hover:text-accent sm:text-sm">
+                          {profile.phone}
+                        </p>
+                      </div>
+                    </div>
+                  </a>
+
+                  <a
+                    href={profile.codechefUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center justify-between gap-3 rounded-xl border border-white/8 bg-background/80 p-4 transition-colors hover:border-accent/40"
+                  >
+                    <div className="flex min-w-0 items-center gap-3">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-surface text-accent">
+                        <CodeChefIcon className="h-4 w-4" aria-hidden="true" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="font-mono text-[11px] text-subtle uppercase">
+                          CodeChef
+                        </p>
+                        <p className="truncate text-xs font-medium text-foreground group-hover:text-accent sm:text-sm">
+                          kl_2500080219
+                        </p>
+                      </div>
+                    </div>
+                    <ArrowUpRight
+                      className="h-4 w-4 shrink-0 text-subtle transition-colors group-hover:text-accent"
+                      aria-hidden="true"
+                    />
+                  </a>
+                </div>
               </div>
             </div>
           </div>

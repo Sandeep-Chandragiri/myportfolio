@@ -1,15 +1,15 @@
 export type ProjectVisualType =
-  | "vision"
+  | "docgenius"
   | "ai-tutor"
+  | "vision"
   | "library"
-  | "placement"
-  | "campus-nav";
+  | "placement";
 
 export interface ProjectItem {
   id: string;
   title: string;
   category: string;
-  filterGroup: "ai-ml" | "web" | "python";
+  filterGroup: "ai-ml" | "web";
   description: string;
   problem: string;
   solution: string;
@@ -27,8 +27,16 @@ export interface ProjectItem {
 export interface SkillGroup {
   id: string;
   title: string;
-  iconName: "code" | "globe" | "brain" | "cpu" | "wrench" | "palette";
+  iconName: "code" | "brain" | "server" | "database" | "cpu" | "wrench";
   skills: string[];
+}
+
+export interface CertificationItem {
+  id: string;
+  title: string;
+  issuer: string;
+  grade: string;
+  date: string;
 }
 
 export interface ActivityItem {
@@ -43,33 +51,27 @@ export const portfolioData = {
     fullName: "Chandragiri Sandeep",
     wordmark: "Sandeep.",
     monogram: "CS",
-    title: "Aspiring Full-Stack Developer | Software Developer | AI/ML & QA Enthusiast",
+    title: "AI / Software Development Intern",
     tagline:
-      "Aspiring Full-Stack Developer with proficiency in front-end and back-end technologies, eager to build innovative web solutions.",
+      "Building reliable AI-powered search, RAG workflows, and Python/Java backend systems.",
     university: "KL University",
     specialization:
-      "Honours and Specialization in Artificial Intelligence & Data Science",
+      "Bachelor of Technology – Artificial Intelligence and Data Science",
     expectedGraduation: "2029",
-    cgpa: "9.7/10",
-    experience: "Fresher",
-    internshipFocus:
-      "Seeking AI Product Testing and Software QA internship opportunities.",
-    areasOfInterest: [
-      "Manual Testing",
-      "AI Evaluation",
-      "Software Quality Assurance",
-      "Debugging",
-    ],
+    cgpa: "9.68 / 10",
+    experience: "AI / Software Dev Intern",
     email: "chandragirisandeep01@gmail.com",
+    phone: "+91 7036361456",
     linkedinUrl: "https://www.linkedin.com/in/chandragirisandeep",
     githubUrl: "https://github.com/Sandeep-Chandragiri",
+    codechefUrl: "https://www.codechef.com/users/kl_2500080219",
     resume: {
       path: "/resume.pdf",
       downloadFilename: "Chandragiri_Sandeep_Resume.pdf",
     },
     availability: {
       enabled: true,
-      label: "Seeking AI Product Testing & Software QA Internships",
+      label: "Open to AI & Software Development Internships",
     },
   },
   navLinks: [
@@ -84,226 +86,253 @@ export const portfolioData = {
     eyebrow: "HELLO, I'M",
     heading: "Chandragiri Sandeep",
     headline:
-      "Building full-stack web solutions and exploring intelligent AI systems.",
+      "Building reliable AI-powered search, RAG workflows, and backend systems.",
     supportingText:
-      "Computer Science student at KL University (Class of 2029, CGPA 9.7) specializing in Artificial Intelligence & Data Science. Focused on software engineering, full-stack development, AI/ML, and software quality assurance.",
+      "B.Tech AI & Data Science student at KL University (Class of 2029, First-Year CGPA 9.68/10) with hands-on experience in LLM applications, semantic retrieval, Python/Java backends, and database-backed web systems.",
     primaryCta: "Explore My Work",
     secondaryCta: "Download Resume",
     tertiaryCta: "Let's Connect",
     focusAreas: [
-      "Full-Stack Development",
-      "Computer Vision & AI",
-      "AI Evaluation & QA",
-      "Software Engineering",
+      "LLMs & RAG",
+      "Semantic Search",
+      "FastAPI & Spring Boot",
+      "Full-Stack & Databases",
     ],
   },
   about: {
     heading: "A Little About Me",
     paragraphs: [
-      "I am an aspiring Software Developer and Computer Science student at KL University with an expected graduation in 2029, pursuing Honours and Specialization in Artificial Intelligence & Data Science with a 9.7 CGPA.",
-      "My hands-on project experience spans Python-based computer vision, generative AI applications, full-stack web development, and machine learning. Alongside building practical, user-focused applications, I am seeking AI Product Testing and Software QA internship opportunities focused on manual testing, AI evaluation, quality assurance, and debugging.",
+      "I am an AI and software development student pursuing a Bachelor of Technology in Artificial Intelligence and Data Science at KL University (expected 2029, First-Year CGPA: 9.68 / 10). My hands-on experience centers on building LLM-powered applications, Retrieval-Augmented Generation (RAG) workflows, embeddings, semantic retrieval, and Python/Java backend services.",
+      "I have developed document question-answering tools, database-backed search systems, and machine-learning web applications using LangChain, FAISS, FastAPI, Flask, Spring Boot, and relational and NoSQL databases—with a focus on reliable AI-powered search and backend engineering.",
     ],
     highlights: [
       { label: "University", value: "KL University" },
       { label: "Expected Graduation", value: "2029" },
-      { label: "CGPA", value: "9.7 / 10" },
-      { label: "Experience", value: "Fresher · QA & Dev" },
+      { label: "First-Year CGPA", value: "9.68 / 10" },
+      { label: "Role Focus", value: "AI & Backend Dev" },
     ],
   },
   skillGroups: [
     {
       id: "programming",
-      title: "Programming Languages",
+      title: "Programming",
       iconName: "code",
-      skills: ["Python", "Java", "JavaScript"],
+      skills: ["Python", "Java", "SQL", "JavaScript"],
     },
     {
-      id: "web",
-      title: "Web Development",
-      iconName: "globe",
-      skills: ["React", "Frontend Development", "Full-Stack Development"],
-    },
-    {
-      id: "ai-ml",
-      title: "AI & Machine Learning",
+      id: "ai-llms",
+      title: "AI & LLMs",
       iconName: "brain",
       skills: [
-        "Machine Learning",
-        "Computer Vision",
-        "Generative AI",
-        "Large Language Model (LLM) Architecture",
+        "Large Language Models (LLMs)",
+        "RAG",
+        "Embeddings",
+        "Semantic Search",
+        "Prompt Engineering",
       ],
     },
     {
-      id: "dl-inference",
-      title: "Deep Learning & Inference",
+      id: "backend-apis",
+      title: "Backend & APIs",
+      iconName: "server",
+      skills: ["FastAPI", "Flask", "Spring Boot", "REST APIs"],
+    },
+    {
+      id: "databases",
+      title: "Databases",
+      iconName: "database",
+      skills: ["PostgreSQL", "MySQL", "MongoDB", "SQLite"],
+    },
+    {
+      id: "ml-rag-libs",
+      title: "RAG & ML Libraries",
       iconName: "cpu",
-      skills: ["YOLOv8", "PyTorch", "ONNX", "CUDA", "TensorRT"],
+      skills: ["LangChain", "FAISS", "Scikit-learn", "Pandas", "NumPy"],
     },
     {
-      id: "tools",
-      title: "Tools & Technologies",
+      id: "tools-vision",
+      title: "Frontend, Vision & Tools",
       iconName: "wrench",
-      skills: ["Git", "GitHub", "FastAPI"],
-    },
-    {
-      id: "ui-ux",
-      title: "UI/UX",
-      iconName: "palette",
-      skills: ["User Interface Design", "User Experience Design"],
+      skills: [
+        "React",
+        "Streamlit",
+        "YOLOv8",
+        "ONNX",
+        "TensorRT",
+        "CUDA",
+        "Git",
+        "GitHub",
+      ],
     },
   ] satisfies SkillGroup[],
   projects: [
     {
-      id: "visionport",
-      title: "VisionPort — Traffic Object Detection",
-      category: "Computer Vision & Inference",
+      id: "docgenius",
+      title: "DocGenius – AI-Powered PDF Learning Assistant",
+      category: "Generative AI & RAG",
       filterGroup: "ai-ml",
       description:
-        "A computer vision and inference optimization project built around YOLOv8 traffic object detection, ONNX export, and TensorRT GPU benchmarking.",
+        "A conversational PDF question-answering and study workspace built with Python, LangChain, FAISS vector search, and Streamlit.",
       problem:
-        "Running real-time object detection on consumer GPUs requires understanding trade-offs between model precision, runtime size, and inference latency.",
+        "Extracting answers and active study material from dense textbooks and technical PDFs manually is slow and lacks verifiable source grounding.",
       solution:
-        "Built a reproducible YOLOv8 traffic detection pipeline comparing PyTorch CPU/CUDA execution with exported ONNX and TensorRT FP32/FP16 engines.",
+        "Implemented vector-based semantic retrieval over document chunks with FAISS and LangChain to power context-grounded Q&A, summarization, quizzes, and flashcards.",
       features: [
-        "Traffic object detection using Ultralytics YOLOv8n",
-        "ONNX export and TensorRT FP32 / FP16 engine optimization",
-        "Latency (avg, median, P95), throughput, and memory benchmarking",
+        "Conversational PDF question-answering with context-grounded retrieval",
+        "Vector-based semantic search over chunked PDF content via FAISS",
+        "Automated document summarization, quiz generation, and flashcards",
       ],
       technologies: [
         "Python",
-        "YOLOv8",
-        "PyTorch",
-        "ONNX",
-        "CUDA",
-        "TensorRT",
+        "LLMs",
+        "RAG",
+        "LangChain",
+        "FAISS",
+        "Streamlit",
       ],
+      visualType: "docgenius",
+      image: null,
+      githubUrl: "https://github.com/Sandeep-Chandragiri/DocGenius",
+      liveUrl: null,
+    },
+    {
+      id: "visionport",
+      title: "VisionPort – Computer Vision & Model Benchmarking",
+      category: "Computer Vision & Inference",
+      filterGroup: "ai-ml",
+      description:
+        "A traffic-object detection and model-inference benchmarking project exploring ONNX export, TensorRT inference, and GPU/CUDA execution.",
+      problem:
+        "Evaluating deep learning object detectors on GPU hardware requires measuring how export formats and precision affect inference latency and outputs.",
+      solution:
+        "Built YOLOv8 traffic object detection workflows alongside ONNX export and TensorRT inference experiments on CUDA-enabled hardware.",
+      features: [
+        "Traffic-object detection workflows built with Ultralytics YOLOv8",
+        "Model export to ONNX and TensorRT inference engine benchmarking",
+        "GPU/CUDA experimentation comparing runtime behavior and speed",
+      ],
+      technologies: ["Python", "YOLOv8", "ONNX", "TensorRT", "CUDA"],
       visualType: "vision",
       image: null,
       githubUrl: "https://github.com/Sandeep-Chandragiri/VisionPort",
       liveUrl: null,
     },
     {
-      id: "ai-tutor",
-      title: "AI Tutor — Generative AI Application",
-      category: "Generative AI & Full-Stack",
-      filterGroup: "ai-ml",
-      description:
-        "An AI-powered tutoring application combining a Python FastAPI backend with generative AI models for interactive student learning.",
-      problem:
-        "Students benefit from immediate, structured answers and concept breakdowns when studying technical coursework outside the classroom.",
-      solution:
-        "Engineered a FastAPI backend service integrated with the Google Gemini GenAI SDK and LLM tokenization workflows to power tutoring queries.",
-      features: [
-        "RESTful FastAPI endpoints for student Q&A and academic demos",
-        "Generative AI response generation using Google Gemini",
-        "Modular Python backend with tokenization experimentation",
-      ],
-      technologies: [
-        "Generative AI",
-        "Full-Stack Development",
-        "Python",
-        "FastAPI",
-      ],
-      visualType: "ai-tutor",
-      image: null,
-      githubUrl: "https://github.com/Sandeep-Chandragiri/AI-Tutor-80219",
-      liveUrl: null,
-    },
-    {
-      id: "online-library",
-      title: "Online Library Management System",
-      category: "Web Application",
+      id: "digital-library",
+      title: "Digital Library Management System",
+      category: "Full-Stack & Vector Search",
       filterGroup: "web",
       description:
-        "A web application developed with React and JavaScript to streamline online library catalog management and borrowing workflows.",
+        "A full-stack library application using Java, Spring Boot, React, PostgreSQL, and MongoDB with semantic book search via MongoDB Vector Search.",
       problem:
-        "Manual library record-keeping slows down book discovery, availability checks, and day-to-day catalog management.",
+        "Traditional catalog keyword lookups miss intent-based book queries, while borrowing workflows need reliable relational data integrity.",
       solution:
-        "Built a responsive React web interface with modular JavaScript components for organized book browsing and catalog workflows.",
+        "Designed Spring Boot backend services backed by PostgreSQL and MongoDB, combining user authentication and borrowing records with MongoDB Vector Search.",
       features: [
-        "Interactive React UI for browsing and managing library records",
-        "Structured catalog organization and availability tracking",
-        "Responsive layout designed for clean usability",
+        "Book management, user authentication, and borrowing workflows",
+        "Semantic book search powered by MongoDB Vector Search",
+        "Structured backend services and schemas across PostgreSQL & MongoDB",
       ],
-      technologies: ["React", "JavaScript", "Frontend Development"],
+      technologies: [
+        "Java",
+        "Spring Boot",
+        "React",
+        "PostgreSQL",
+        "MongoDB",
+      ],
       visualType: "library",
       image: null,
       githubUrl: null,
       liveUrl: null,
     },
     {
-      id: "placement-prediction",
-      title: "Placement Prediction",
-      category: "Machine Learning",
+      id: "smartplacement",
+      title: "SmartPlacement – Placement Prediction System",
+      category: "Machine Learning & Web",
       filterGroup: "ai-ml",
       description:
-        "A machine learning and exploratory data analysis project examining a 50,000-student dataset to evaluate factors behind campus placement outcomes.",
+        "A machine-learning web application predicting student placement outcomes through a preprocessing, model-training, and Flask serving pipeline.",
       problem:
-        "Understanding which academic scores, internships, and technical indicators drive student placement outcomes across large datasets.",
+        "Turning raw student placement data into interactive predictions requires a reproducible preprocessing pipeline and lightweight web serving.",
       solution:
-        "Executed missing-value imputation, Z-score standardization, outlier analysis, and correlation visualization on a 50k-record placement dataset.",
+        "Created a Scikit-learn, Pandas, and NumPy training and preprocessing pipeline and integrated saved models into a Flask web app.",
       features: [
-        "Exploratory data analysis across 50,000 student records",
-        "Mean imputation and Z-score feature standardization",
-        "Correlation heatmaps and placement-rate distributions",
+        "End-to-end data preprocessing and ML model-training pipeline",
+        "Saved Scikit-learn models integrated into a Flask backend",
+        "Interactive dashboard and student placement prediction pages",
       ],
-      technologies: ["Machine Learning", "Python", "Pandas", "Seaborn"],
+      technologies: ["Python", "Flask", "Scikit-learn", "Pandas", "NumPy"],
       visualType: "placement",
       image: null,
-      githubUrl: "https://github.com/Sandeep-Chandragiri/placement_prediction",
+      githubUrl: null,
       liveUrl: null,
     },
     {
-      id: "intelligent-campus-navigation",
-      title: "Intelligent Campus Navigation",
-      category: "Python Application",
-      filterGroup: "python",
+      id: "ai-tutor",
+      title: "AI-Tutor (In Progress)",
+      category: "LLM Application · Ongoing",
+      filterGroup: "ai-ml",
       description:
-        "A Python-based application focused on intelligent campus navigation to help students and visitors find routes across campus buildings.",
+        "An LLM-powered tutoring application for students currently under active development.",
       problem:
-        "Navigating large university campuses efficiently across academic blocks and facilities is difficult for newcomers and visitors.",
+        "Students need interactive, accessible AI tutoring tailored to technical learning workflows and guided study.",
       solution:
-        "Developed a Python-based navigation tool modeling campus locations and route selection between key destinations.",
+        "Developing an LLM-powered tutoring backend and application architecture with ongoing feature implementation.",
       features: [
-        "Campus location mapping modeled in Python",
-        "Path and route guidance between campus destinations",
-        "Clean, extensible command-driven Python structure",
+        "LLM-powered tutoring architecture designed for students",
+        "FastAPI backend service foundation with Gemini integration",
+        "Active, ongoing implementation and iterative expansion",
       ],
-      technologies: ["Python"],
-      visualType: "campus-nav",
+      technologies: ["Python", "LLMs", "FastAPI", "Generative AI"],
+      visualType: "ai-tutor",
       image: null,
-      githubUrl: null,
+      githubUrl: "https://github.com/Sandeep-Chandragiri/AI-Tutor-80219",
       liveUrl: null,
     },
   ] satisfies ProjectItem[],
   education: {
     institution: "KL University",
     program:
-      "Honours and Specialization in Artificial Intelligence & Data Science",
-    expectedGraduation: "2029",
-    cgpa: "9.7/10",
-    note: "Demonstrated strong academic performance in computer science fundamentals.",
+      "Bachelor of Technology – Artificial Intelligence and Data Science",
+    expectedGraduation: "2029 (Expected)",
+    cgpa: "9.68 / 10",
+    cgpaLabel: "First-Year CGPA",
   },
-  activities: [
+  certifications: [
     {
-      id: "coding-club",
-      title: "Tech University Coding Club",
-      description:
-        "Dedicated member orchestrating hackathons and skill-building coding workshops.",
+      id: "os-power-user",
+      title: "Operating Systems and You: Becoming a Power User",
+      issuer: "Coursera",
+      grade: "94.16%",
+      date: "Sep 2026",
     },
     {
-      id: "fullstack-bootcamp",
-      title: "Full-Stack Development Bootcamp",
-      period: "Sep 2025 – Dec 2025",
+      id: "os-bits-pilani",
+      title: "Operating Systems",
+      issuer: "BITS Pilani, through Coursera",
+      grade: "96%",
+      date: "Sep 2026",
+    },
+  ] satisfies CertificationItem[],
+  activities: [
+    {
+      id: "sih-2026",
+      title: "Smart India Hackathon (SIH) 2026",
+      period: "2026",
       description:
-        "Demonstrated commitment to professional growth by completing a comprehensive full-stack development bootcamp.",
+        "Participated in Smart India Hackathon (SIH) 2026, collaborating on practical problem-solving under hackathon timelines.",
+    },
+    {
+      id: "workshops-dsa",
+      title: "Technical Workshops & DSA Practice",
+      description:
+        "Attended technical workshops and actively learning Data Structures and Algorithms alongside competitive programming on CodeChef.",
     },
   ] satisfies ActivityItem[],
   contact: {
-    heading: "Have a Project or Internship Role in Mind?",
+    heading: "Let's Build Something Meaningful",
     description:
-      "I'm open to AI Product Testing, Software QA, and full-stack development opportunities, and always glad to connect with people passionate about technology.",
+      "I'm open to AI and Software Development internship opportunities, especially building reliable LLM/RAG search tools and Python or Java backend systems.",
     ctaLabel: "Send Me an Email",
   },
 } as const;

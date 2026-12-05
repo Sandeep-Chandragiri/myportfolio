@@ -3,7 +3,11 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Sparkles, Terminal } from "lucide-react";
 import { ResumeButton } from "@/components/ResumeButton";
-import { GitHubIcon, LinkedInIcon } from "@/components/SocialIcons";
+import {
+  CodeChefIcon,
+  GitHubIcon,
+  LinkedInIcon,
+} from "@/components/SocialIcons";
 import { portfolioData } from "@/data/portfolio";
 
 interface HeroProps {
@@ -114,6 +118,15 @@ export function Hero({ resumeAvailable }: HeroProps) {
             >
               <GitHubIcon className="h-4 w-4" aria-hidden="true" />
             </a>
+            <a
+              href={profile.codechefUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Chandragiri Sandeep on CodeChef (opens in a new tab)"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-surface text-muted transition-colors hover:border-accent/40 hover:text-accent"
+            >
+              <CodeChefIcon className="h-4 w-4" aria-hidden="true" />
+            </a>
           </div>
         </motion.div>
 
@@ -205,7 +218,7 @@ export function Hero({ resumeAvailable }: HeroProps) {
                   fontWeight="600"
                   letterSpacing="2"
                 >
-                  AI &amp; FULL-STACK
+                  AI &amp; BACKEND
                 </text>
               </svg>
             </div>
@@ -238,7 +251,7 @@ export function Hero({ resumeAvailable }: HeroProps) {
               </div>
               <div className="rounded-lg border border-white/6 bg-background/50 px-3 py-2.5">
                 <dt className="font-mono text-[11px] text-subtle uppercase">
-                  Academic CGPA
+                  First-Year CGPA
                 </dt>
                 <dd className="mt-0.5 font-mono text-xs font-semibold text-accent">
                   {profile.cgpa}
