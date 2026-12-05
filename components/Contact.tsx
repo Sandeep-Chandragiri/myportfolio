@@ -2,11 +2,16 @@
 
 import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
 import { useState } from "react";
+import { ResumeButton } from "@/components/ResumeButton";
 import { Reveal } from "@/components/Reveal";
 import { GitHubIcon, LinkedInIcon } from "@/components/SocialIcons";
 import { portfolioData } from "@/data/portfolio";
 
-export function Contact() {
+interface ContactProps {
+  resumeAvailable: boolean;
+}
+
+export function Contact({ resumeAvailable }: ContactProps) {
   const { contact, profile } = portfolioData;
   const [copied, setCopied] = useState(false);
 
@@ -81,6 +86,8 @@ export function Contact() {
                       </>
                     )}
                   </button>
+
+                  <ResumeButton resumeAvailable={resumeAvailable} label="Resume PDF" />
                 </div>
               </div>
 

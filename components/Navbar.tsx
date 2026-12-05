@@ -1,10 +1,14 @@
 "use client";
 
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, Download, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { portfolioData } from "@/data/portfolio";
 
-export function Navbar() {
+interface NavbarProps {
+  resumeAvailable: boolean;
+}
+
+export function Navbar({ resumeAvailable }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeId, setActiveId] = useState<string>("home");
@@ -109,7 +113,18 @@ export function Navbar() {
             })}
           </ul>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
+            {resumeAvailable ? (
+              <a
+                href={portfolioData.profile.resume.path}
+                download={portfolioData.profile.resume.downloadFilename}
+                className="hidden min-h-10 items-center gap-1.5 rounded-lg border border-white/12 bg-surface px-3.5 py-2 text-sm font-medium text-foreground transition-colors hover:border-accent/45 hover:text-accent md:inline-flex"
+              >
+                <Download className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                <span>Resume</span>
+              </a>
+            ) : null}
+
             <a
               href="#contact"
               className="hidden min-h-10 items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-background transition-transform duration-150 hover:brightness-105 active:scale-[0.98] md:inline-flex"
@@ -161,7 +176,18 @@ export function Navbar() {
                 );
               })}
             </ul>
-            <div className="mt-4 border-t border-white/10 pt-4">
+            <div className="mt-4 flex flex-col gap-2.5 border-t border-white/10 pt-4">
+              {resumeAvailable ? (
+                <a
+                  href={portfolioData.profile.resume.path}
+                  download={portfolioData.profile.resume.downloadFilename}
+                  onClick={() => setMobileOpen(false)}
+                  className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-white/15 bg-surface px-4 py-2.5 text-sm font-medium text-foreground"
+                >
+                  <Download className="h-4 w-4 text-accent" aria-hidden="true" />
+                  <span>Download Resume</span>
+                </a>
+              ) : null}
               <a
                 href="#contact"
                 onClick={() => setMobileOpen(false)}

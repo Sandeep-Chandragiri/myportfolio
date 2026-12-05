@@ -57,6 +57,10 @@ export function Hero({ resumeAvailable }: HeroProps) {
             {hero.heading}
           </h1>
 
+          <p className="mt-3 font-mono text-xs font-medium tracking-wide text-accent/90 sm:text-sm">
+            {profile.title}
+          </p>
+
           <p className="mt-4 max-w-2xl font-display text-xl leading-snug font-medium text-foreground/90 sm:text-2xl">
             {hero.headline}
           </p>
@@ -212,12 +216,7 @@ export function Hero({ resumeAvailable }: HeroProps) {
                 <span>Core Focus Areas</span>
               </div>
               <div className="flex flex-wrap gap-2">
-                {[
-                  "Full-Stack Development",
-                  "Computer Vision",
-                  "Generative AI",
-                  "Software Engineering",
-                ].map((focus) => (
+                {hero.focusAreas.map((focus) => (
                   <span
                     key={focus}
                     className="rounded-md border border-white/10 bg-background/70 px-2.5 py-1 font-mono text-xs text-foreground/90"

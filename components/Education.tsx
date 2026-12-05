@@ -49,6 +49,10 @@ export function Education() {
                   {education.program}
                 </p>
 
+                <p className="mt-3 text-sm leading-relaxed text-muted">
+                  {education.note}
+                </p>
+
                 <dl className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div className="rounded-xl border border-white/8 bg-background/70 px-4 py-3">
                     <dt className="font-mono text-[11px] text-subtle uppercase">

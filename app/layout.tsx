@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import {
   JetBrains_Mono,
   Plus_Jakarta_Sans,
@@ -34,9 +35,9 @@ const siteUrl =
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: `${portfolioData.profile.fullName} — Full-Stack & AI/ML Developer Portfolio`,
+  title: `${portfolioData.profile.fullName} — Full-Stack, AI/ML & QA Portfolio`,
   description:
-    "Portfolio of Chandragiri Sandeep — Computer Science student at KL University specializing in Artificial Intelligence & Data Science, full-stack web development, computer vision, and generative AI.",
+    "Portfolio of Chandragiri Sandeep — Computer Science student at KL University specializing in Artificial Intelligence & Data Science, full-stack web development, computer vision, generative AI, and software QA.",
   keywords: [
     "Chandragiri Sandeep",
     "Full-Stack Developer",
@@ -44,6 +45,8 @@ export const metadata: Metadata = {
     "AI/ML",
     "Computer Vision",
     "Generative AI",
+    "Software QA",
+    "AI Evaluation",
     "KL University",
     "Portfolio",
   ],
@@ -54,15 +57,13 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: siteUrl,
     title: `${portfolioData.profile.fullName} — Developer Portfolio`,
-    description:
-      "Aspiring Full-Stack Developer, Software Developer, and AI/ML Enthusiast at KL University.",
+    description: portfolioData.profile.title,
     siteName: portfolioData.profile.fullName,
   },
   twitter: {
     card: "summary_large_image",
     title: `${portfolioData.profile.fullName} — Developer Portfolio`,
-    description:
-      "Aspiring Full-Stack Developer, Software Developer, and AI/ML Enthusiast at KL University.",
+    description: portfolioData.profile.title,
   },
   robots: {
     index: true,
@@ -70,7 +71,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: Readonly<{ children: ReactNode }>) {
   return (
     <html
       lang="en"

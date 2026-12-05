@@ -19,14 +19,14 @@ export default function HomePage() {
 
   return (
     <>
-      <Navbar />
+      <Navbar resumeAvailable={resumeAvailable} />
       <main id="main-content" className="flex-1">
         <Hero resumeAvailable={resumeAvailable} />
         <About />
         <Skills />
         <Projects />
         <Education />
-        <Contact />
+        <Contact resumeAvailable={resumeAvailable} />
       </main>
       <Footer />
     </>
